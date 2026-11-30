@@ -2,7 +2,7 @@
 
 (c) Joaquim Baeta
   for the Laboratory of Ecology and Conservation, Universitas Gadjah Mada
-  Version 1.2.2 (2026.09.02)
+  Version 1.2.2 (2026.09.05)
 
 1......... Root
 2......... Base
@@ -21,6 +21,8 @@
   4.8..... Lists
   4.9..... Custom widths
   4.10.... Tables
+  4.11.... Tabs
+  4.12.... Footnotes
 5......... Page-specific
   5.1..... Content
   5.2..... Events
@@ -168,6 +170,21 @@ h2.heading {
     rgba(0,0,0,0.2) 0 0px 0px, 
     rgba(0,0,0,0.1) 0 5px 0px,
     rgba(0,0,0,0.2) 0 10px 0px;
+}
+
+h2.bookmark {
+  color: var(--ultra-green);
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+
+h2.bookmark::before {
+  content: "\f249";
+  font-family: "Font Awesome 7 Free";
+  font-weight: 400;
+  color: var(--bold-irish);
+  margin-left: -2.3rem;
+  margin-right: 1rem;
 }
 
 .figure-caption {
@@ -856,7 +873,6 @@ ol li::marker {
 
 /* 4.9 Custom widths */
 
-
 @media (min-width: 768px) {
   .w-md-25 {
     width: 25%;
@@ -889,6 +905,49 @@ ol li::marker {
   font-weight: 400;
   background-color: var(--botanical-night);
   border-bottom: none;
+}
+
+/* 4.11 Tabs */
+
+.nav-pills .nav-link {
+  color: var(--frost);
+  border: 2px solid transparent;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding-top: 0.85rem;
+  padding-bottom: 0.5rem;
+
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: var(--frost);
+  background-color: var(--glass-light-border);
+  border: 2px solid var(--amazon);
+}
+
+/* 4.12 Footnotes */
+
+a.note {
+  color: var(--arugula);
+  text-decoration: none;
+}
+
+a.note:hover, a.note:active {
+  color: var(--last-of-lettuce);
+  text-decoration: none;
+}
+
+ol.references {
+  padding-left: 0;
+}
+
+ol.references li {
+  padding-left: 0.5rem;
+}
+
+ol.references li::marker {
+  color: var(--arugula);
+  font-size: 1.1rem;
 }
 
 /* 5. Page-specific */
